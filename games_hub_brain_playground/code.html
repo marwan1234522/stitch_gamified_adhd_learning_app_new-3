@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Games Hub - ADHD Learner App</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Quicksand & Nunito Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700&amp;family=Quicksand:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#0d1c2e",
+            "outline-variant": "#c7c4d7",
+            "on-error": "#ffffff",
+            "inverse-surface": "#233144",
+            "tertiary-container": "#a36700",
+            "error-container": "#ffdad6",
+            "surface-container": "#e6eeff",
+            "on-primary-fixed": "#07006c",
+            "on-primary": "#ffffff",
+            "primary-container": "#6063ee",
+            "on-secondary-container": "#004d6a",
+            "surface-variant": "#d5e3fc",
+            "on-surface": "#0d1c2e",
+            "on-secondary-fixed-variant": "#004c69",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-container": "#fffbff",
+            "secondary": "#00668a",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-tint": "#494bd6",
+            "tertiary": "#825100",
+            "outline": "#767586",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-fixed-dim": "#7bd0ff",
+            "inverse-primary": "#c0c1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "surface": "#f8f9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-bright": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "surface-container-highest": "#d5e3fc",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            "secondary-fixed": "#c4e7ff",
+            "on-error-container": "#93000a",
+            "secondary-container": "#40c2fd",
+            "on-surface-variant": "#464554",
+            "primary": "#4648d4",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-fixed": "#e1e0ff",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#001e2c",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-md": "2rem",
+            "space-xl": "2.5rem",
+            "space-md": "1.25rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.375rem",
+            "space-sm": "0.75rem",
+            "space-lg": "1.75rem",
+            "gutter-md": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Quicksand"],
+            "headline-xl": ["Quicksand"],
+            "body-md": ["Nunito Sans"],
+            "headline-lg": ["Quicksand"],
+            "headline-xl-mobile": ["Quicksand"],
+            "body-lg": ["Nunito Sans"],
+            "label-sm": ["Quicksand"],
+            "label-md": ["Quicksand"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Claymorphic Tactile Shadows & Specular Gleams */
+    .clay-surface {
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -3px -4px 6px rgba(70, 72, 212, 0.05),
+        0 12px 24px -6px rgba(70, 72, 212, 0.12);
+    }
+    .clay-button-primary {
+      box-shadow: 
+        inset 1px 2px 3px rgba(255, 255, 255, 0.5),
+        0 6px 16px -2px rgba(70, 72, 212, 0.35);
+    }
+    .clay-button-primary:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 
+        inset 2px 3px 5px rgba(0, 0, 0, 0.2),
+        0 2px 6px rgba(70, 72, 212, 0.2);
+    }
+    .clay-pill-active {
+      box-shadow: 
+        inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+        0 4px 10px rgba(70, 72, 212, 0.2);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-32 flex flex-col items-center select-none font-body-md">
+<!-- Mobile Viewport Container -->
+<div class="w-full max-w-md min-h-screen flex flex-col relative px-space-md">
+<!-- Top App Bar (Custom Sub-screen Anchor for Games Hub) -->
+<header class="flex justify-between items-center w-full pt-6 pb-4">
+<!-- Circular Back Button -->
+<button aria-label="Go back" class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary clay-surface active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-headline-sm" data-icon="arrow_back">arrow_back</span>
+</button>
+<!-- Center Title -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight flex items-center gap-1.5">
+        Games Hub <span>🎮</span>
+</h1>
+<!-- Star Counter Pill -->
+<div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed shadow-[0_4px_12px_rgba(255,185,95,0.4)] border border-tertiary-fixed-dim/40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-headline-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-sm text-headline-sm font-bold">120</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col gap-5 pt-1">
+<!-- Hero Banner: Brain Playground -->
+<section class="relative rounded-xl p-5 overflow-hidden bg-gradient-to-br from-primary-fixed via-surface-container-low to-secondary-fixed shadow-[0_14px_30px_-8px_rgba(70,72,212,0.18)] border-2 border-surface-container-lowest/80">
+<!-- Ambient Clay Shimmer Overlay -->
+<div class="absolute -top-12 -right-12 w-36 h-36 bg-surface-container-lowest/40 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="max-w-[65%]">
+<span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm shadow-xs mb-1.5">
+                Daily Adventure ✨
+              </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-snug">
+                Brain Playground
+              </h2>
+<p class="font-body-md text-body-md text-on-surface-variant font-medium mt-0.5">
+                Quick &amp; fun focus games crafted for your happy brain!
+              </p>
+</div>
+<!-- 3D Mascot Clay Avatar -->
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest p-1.5 shadow-[0_8px_18px_rgba(70,72,212,0.2)] flex items-center justify-center shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A delightful, squishy 3D claymation cartoon mascot holding a colorful game controller, rendered in smooth pastel purple, sky blue, and soft cream tones with soft ambient lighting on a peaceful light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHk_kbXTui6jxW56XFuOOaQVrPT4R-6wBt-ef466_N2cA1_3NYt1yjco50hJIr-rO6Rn_VKENLCXsZVpWdWw6rN5PxF7ffMIj5qxkijLolh6hF1pOTC-p6rQ39UQRjc8ADZugh5TyRtMcuvlqnSDFPWSoINJOJyyTIS6X6rx_t2_tmRZJp8CIPZF8Raeg9ZqxuspFL1z-pJoDNQV8mVHp7Y0sdGXC4oZhnwWfc_po"/>
+</div>
+</div>
+<!-- Hero Action Pill Button -->
+<div class="pt-1 flex items-center justify-between">
+<button class="flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm clay-button-primary border-b-4 border-indigo-700 active:translate-y-1 transition-all">
+<span>Play Now</span>
+<span class="material-symbols-outlined text-headline-sm" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Free Choice
+            </span>
+</div>
+</div>
+</section>
+<!-- Category Filter Chips (Horizontal Scrollable) -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center gap-2 overflow-x-auto hide-scrollbar py-1 px-0.5">
+<!-- Active Pill -->
+<button class="px-5 py-2.5 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm shrink-0 clay-pill-active border border-primary/20 transition-all">
+            All 🌟
+          </button>
+<!-- Inactive Pills -->
+<button class="px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm shrink-0 border border-surface-container shadow-[0_4px_10px_rgba(0,0,0,0.03)] hover:bg-surface-container-low active:scale-95 transition-all">
+            Memory 🧩
+          </button>
+<button class="px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm shrink-0 border border-surface-container shadow-[0_4px_10px_rgba(0,0,0,0.03)] hover:bg-surface-container-low active:scale-95 transition-all">
+            Color Calm 🎨
+          </button>
+<button class="px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm shrink-0 border border-surface-container shadow-[0_4px_10px_rgba(0,0,0,0.03)] hover:bg-surface-container-low active:scale-95 transition-all">
+            Puzzles 🔍
+          </button>
+<button class="px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm shrink-0 border border-surface-container shadow-[0_4px_10px_rgba(0,0,0,0.03)] hover:bg-surface-container-low active:scale-95 transition-all">
+            Math Action 🔢
+          </button>
+</div>
+</section>
+<!-- Game Cards Stack (Sensory-friendly, Low cognitive load, Zero anxiety) -->
+<section class="flex flex-col gap-4">
+<!-- Card 1: Bubble Pop Calm -->
+<article class="bg-surface-container-lowest rounded-xl p-4 clay-surface flex items-center justify-between border-2 border-surface-container-low/60 hover:scale-[1.01] transition-transform">
+<div class="flex items-center gap-3.5 flex-1 min-w-0">
+<!-- 3D Bubble Glyph Container -->
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed/50 flex items-center justify-center shrink-0 border border-secondary-fixed-dim/40 shadow-inner">
+<span class="material-symbols-outlined text-secondary text-headline-xl" data-icon="bubble_chart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+</div>
+<!-- Content Chunk -->
+<div class="flex flex-col gap-1 min-w-0 pr-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">
+                Bubble Pop Calm
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">
+                Pop numbers in gentle order
+              </p>
+<!-- Tags / Sensory Strip -->
+<div class="flex items-center gap-2 pt-0.5 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm">
+                  Zen / Low Speed
+                </span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+                  ★ +15 Stars
+                </span>
+</div>
+</div>
+</div>
+<!-- Play Action Trigger -->
+<button aria-label="Play Bubble Pop Calm" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 clay-button-primary border-b-2 border-indigo-800">
+<span class="material-symbols-outlined text-headline-lg" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</article>
+<!-- Card 2: Dino Pattern Match -->
+<article class="bg-surface-container-lowest rounded-xl p-4 clay-surface flex items-center justify-between border-2 border-surface-container-low/60 hover:scale-[1.01] transition-transform">
+<div class="flex items-center gap-3.5 flex-1 min-w-0">
+<!-- 3D Friendly Dino Icon Container -->
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-variant shadow-inner">
+<span class="material-symbols-outlined text-primary text-headline-xl" data-icon="cruelty_free" data-weight="fill" style="font-variation-settings: 'FILL' 1;">cruelty_free</span>
+</div>
+<!-- Content Chunk -->
+<div class="flex flex-col gap-1 min-w-0 pr-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">
+                Dino Pattern Match
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">
+                Match colors &amp; shapes with Dino
+              </p>
+<!-- Tags / Sensory Strip -->
+<div class="flex items-center gap-2 pt-0.5 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-container font-label-sm text-label-sm">
+                  Focus Booster
+                </span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+                  ★ +20 Stars
+                </span>
+</div>
+</div>
+</div>
+<!-- Play Action Trigger -->
+<button aria-label="Play Dino Pattern Match" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 clay-button-primary border-b-2 border-indigo-800">
+<span class="material-symbols-outlined text-headline-lg" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</article>
+<!-- Card 3: Spatial Cosmic Maze -->
+<article class="bg-surface-container-lowest rounded-xl p-4 clay-surface flex items-center justify-between border-2 border-surface-container-low/60 hover:scale-[1.01] transition-transform">
+<div class="flex items-center gap-3.5 flex-1 min-w-0">
+<!-- 3D Rocket Space Glyph -->
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center shrink-0 border border-primary-fixed-dim/60 shadow-inner">
+<span class="material-symbols-outlined text-primary text-headline-xl" data-icon="rocket_launch" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<!-- Content Chunk -->
+<div class="flex flex-col gap-1 min-w-0 pr-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">
+                Spatial Cosmic Maze
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">
+                Guide the spaceship home safely
+              </p>
+<!-- Tags / Sensory Strip -->
+<div class="flex items-center gap-2 pt-0.5 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+                  Spatial Calm
+                </span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+                  ★ +25 Stars
+                </span>
+</div>
+</div>
+</div>
+<!-- Play Action Trigger -->
+<button aria-label="Play Spatial Cosmic Maze" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 clay-button-primary border-b-2 border-indigo-800">
+<span class="material-symbols-outlined text-headline-lg" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</article>
+<!-- Card 4: Sound Garden Harmony -->
+<article class="bg-surface-container-lowest rounded-xl p-4 clay-surface flex items-center justify-between border-2 border-surface-container-low/60 hover:scale-[1.01] transition-transform">
+<div class="flex items-center gap-3.5 flex-1 min-w-0">
+<!-- 3D Flower / Chime Glyph -->
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed/60 flex items-center justify-center shrink-0 border border-tertiary-fixed-dim/40 shadow-inner">
+<span class="material-symbols-outlined text-tertiary text-headline-xl" data-icon="music_note" data-weight="fill" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<!-- Content Chunk -->
+<div class="flex flex-col gap-1 min-w-0 pr-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">
+                Sound Garden Harmony
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">
+                Tap soft musical notes to relax
+              </p>
+<!-- Tags / Sensory Strip -->
+<div class="flex items-center gap-2 pt-0.5 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                  Sensory Audio
+                </span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+                  ★ +15 Stars
+                </span>
+</div>
+</div>
+</div>
+<!-- Play Action Trigger -->
+<button aria-label="Play Sound Garden Harmony" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 clay-button-primary border-b-2 border-indigo-800">
+<span class="material-symbols-outlined text-headline-lg" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</article>
+</section>
+<!-- Reassurance Banner: Low Cortisol Guarantee -->
+<footer class="mt-2 mb-6 py-3.5 px-4 rounded-2xl bg-surface-container-low text-center flex items-center justify-center gap-2 border border-surface-container">
+<span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1.5">
+<span>🌱</span> Zero rush • Relaxed play with no game-over pressure
+        </span>
+</footer>
+</main>
+</div>
+<!-- PERSISTENT BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Contextual Target: Index 2 ("Games") is strictly ACTIVE -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto bg-surface-container-lowest/90 dark:bg-surface-container-highest/90 backdrop-blur-lg rounded-full shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low dark:ring-surface-container">
+<!-- Tab 0: Home (Inactive) -->
+<a aria-label="Home" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-headline-sm" data-icon="cottage">cottage</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Tab 1: Learn (Inactive) -->
+<a aria-label="Learn" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-headline-sm" data-icon="local_library">local_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<!-- Tab 2: Games (ACTIVE) -->
+<a aria-current="page" aria-label="Games" class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-on-primary-fixed dark:text-on-primary-container rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)] hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-headline-sm text-primary dark:text-inverse-primary" data-icon="sports_esports" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="text-label-sm font-label-sm font-bold text-primary dark:text-inverse-primary mt-0.5">Games</span>
+</a>
+<!-- Tab 3: Rewards (Inactive) -->
+<a aria-label="Rewards" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-headline-sm" data-icon="military_tech">military_tech</span>
+<span class="text-label-sm font-label-sm mt-0.5">Rewards</span>
+</a>
+<!-- Tab 4: Profile (Inactive) -->
+<a aria-label="Profile" class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-headline-sm" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</body></html>

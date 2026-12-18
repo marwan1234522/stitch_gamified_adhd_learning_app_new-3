@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rewards &amp; Celebration - ADHD Friendly Learning</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts for Typography Tokens: Quicksand & Nunito Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dce9ff",
+            "surface-container": "#e6eeff",
+            "secondary-fixed-dim": "#7bd0ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error": "#ffffff",
+            "surface-variant": "#d5e3fc",
+            "tertiary-fixed": "#ffddb8",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#004d6a",
+            "error-container": "#ffdad6",
+            "secondary": "#00668a",
+            "surface-container-low": "#eff4ff",
+            "tertiary": "#825100",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#fffbff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary-fixed-variant": "#653e00",
+            "error": "#ba1a1a",
+            "surface-bright": "#f8f9ff",
+            "background": "#f8f9ff",
+            "surface-tint": "#494bd6",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "outline-variant": "#c7c4d7",
+            "secondary-container": "#40c2fd",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#464554",
+            "inverse-on-surface": "#eaf1ff",
+            "primary": "#4648d4",
+            "inverse-surface": "#233144",
+            "primary-container": "#6063ee",
+            "primary-fixed-dim": "#c0c1ff",
+            "secondary-fixed": "#c4e7ff",
+            "on-secondary-fixed": "#001e2c",
+            "on-secondary-fixed-variant": "#004c69",
+            "tertiary-container": "#a36700",
+            "on-primary-fixed": "#07006c",
+            "outline": "#767586",
+            "on-background": "#0d1c2e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0d1c2e",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#ccdbf3",
+            "inverse-primary": "#c0c1ff",
+            "surface-container-highest": "#d5e3fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.25rem",
+            "gutter": "1rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.75rem",
+            "gutter-md": "1.5rem",
+            "margin-md": "2rem",
+            "space-xs": "0.375rem",
+            "space-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Quicksand", "sans-serif"],
+            "headline-xl-mobile": ["Quicksand", "sans-serif"],
+            "label-sm": ["Quicksand", "sans-serif"],
+            "body-lg": ["Nunito Sans", "sans-serif"],
+            "headline-lg": ["Quicksand", "sans-serif"],
+            "body-md": ["Nunito Sans", "sans-serif"],
+            "label-md": ["Quicksand", "sans-serif"],
+            "headline-xl": ["Quicksand", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .clay-surface {
+      box-shadow: inset 2px 3px 5px rgba(255, 255, 255, 0.95),
+                  inset -3px -4px 6px rgba(70, 72, 212, 0.06),
+                  0 12px 24px -6px rgba(70, 72, 212, 0.12);
+    }
+    .clay-token {
+      box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.9),
+                  inset -2px -3px 4px rgba(0, 0, 0, 0.08),
+                  0 8px 16px -4px rgba(70, 72, 212, 0.15);
+    }
+    .clay-btn {
+      box-shadow: inset 1px 2px 3px rgba(255, 255, 255, 0.8),
+                  0 6px 12px -2px rgba(70, 72, 212, 0.2);
+    }
+    .clay-btn:active {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15),
+                  0 2px 4px rgba(70, 72, 212, 0.1);
+      transform: translateY(2px) scale(0.97);
+    }
+    /* Hide scrollbars gently */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased font-body-md min-h-screen pb-28 select-none">
+<!-- Mobile Viewport Constraint Box -->
+<div class="max-w-md mx-auto min-h-screen flex flex-col relative px-4 pt-3">
+<!-- Top Action Bar -->
+<header class="flex justify-between items-center w-full py-space-sm">
+<!-- Back / Dismiss Action Button -->
+<button aria-label="Go Back" class="w-11 h-11 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface clay-surface hover:scale-105 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span>
+</button>
+<!-- Center Title -->
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Rewards Hub</span>
+<!-- Star Score Counter Pill (Tactile Clay) -->
+<div class="flex items-center gap-1.5 bg-surface-container-lowest px-3.5 py-1.5 rounded-full clay-surface border-2 border-surface-container-low">
+<span class="text-tertiary-fixed-dim text-lg leading-none" data-icon="star" data-weight="fill">
+<span class="material-symbols-outlined text-[20px] text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">120</span>
+</div>
+</header>
+<!-- Main Content Stream (Visual Chunking for Attention Focus) -->
+<main class="flex-1 flex flex-col gap-5 mt-2">
+<!-- Hero Celebration Card -->
+<section class="relative overflow-hidden rounded-lg bg-surface-container-highest/60 p-5 clay-surface border border-white/60">
+<!-- Ambient Clay Blobs Behind Character -->
+<div class="absolute -right-6 -bottom-6 w-36 h-36 bg-primary-fixed-dim/30 rounded-full blur-xl pointer-events-none"></div>
+<div class="absolute right-12 top-2 w-20 h-20 bg-secondary-fixed/40 rounded-full blur-lg pointer-events-none"></div>
+<div class="flex items-center justify-between gap-2 relative z-10">
+<div class="flex-1 pr-2">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm mb-2 shadow-xs">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<span>Level Complete!</span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface font-extrabold leading-tight tracking-tight">
+              Great Job,<br/>You're a Star! ⭐
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5 leading-snug">
+              Keep learning and earn awesome rewards.
+            </p>
+</div>
+<!-- 3D Mascot Illustration Badge -->
+<div class="w-28 h-28 flex-shrink-0 relative flex items-center justify-center">
+<img alt="Celebration Mascot" class="w-full h-full object-contain filter drop-shadow-md select-none pointer-events-none" data-alt="A soft, playful 3D clay-style smiling girl child with a cute headband, holding a glossy golden trophy cup filled with sparkling stars. The aesthetic is tactile claymorphism with dual-source lighting, soft pastel lavender background, smooth marshmallow textures, and cheerful celebratory dopamine loop visuals engineered for young learners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQfd3kqZYQrgWZFlLu22Mr7FNcL8sDmvwAGP--TzQp9-v3LpWrZxGZirvWrGs5pPpUZYhZB_0l5-kGQPd63UojCKZJDwwPYAnzFHbsfaZOUBLwH8HiCXjBibwwiM2_err4aEePBJstQ5UQYyIHxoh95WZizzHpxlcQayDv9MX53Q64S_pb9_cfdwAKU5_MRsXFxAAvklJMylXOEKM8r-F6rSpMkeyEdbWLQ9SN684"/>
+</div>
+</div>
+<!-- Cheerful Micro Celebration Sparkle Bar -->
+<div class="mt-4 pt-3 border-t border-surface-container/60 flex items-center justify-between text-label-sm font-label-sm text-primary">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            Daily Dopamine Boost Earned
+          </span>
+<span class="font-bold text-on-surface">+50 XP</span>
+</div>
+</section>
+<!-- Section: Your Progress Chunk -->
+<section class="flex flex-col gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface px-1 tracking-tight">
+          Your Progress
+        </h2>
+<!-- Stats Bento Module -->
+<div class="bg-surface-container-lowest rounded-lg p-4 clay-surface grid grid-cols-3 gap-2 text-center divide-x divide-surface-container">
+<!-- Stat 1: Lessons Completed -->
+<div class="flex flex-col items-center justify-between px-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant h-8 flex items-center leading-tight">Lessons Completed</span>
+<div class="my-2 text-primary">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center clay-token text-primary mx-auto">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">24</span>
+</div>
+<!-- Stat 2: Current Streak -->
+<div class="flex flex-col items-center justify-between px-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant h-8 flex items-center leading-tight">Current Streak</span>
+<div class="my-2">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center clay-token mx-auto text-amber-600">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="flex items-center gap-0.5 justify-center">
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">7</span>
+<span class="text-label-sm font-label-sm text-amber-700 font-bold">days</span>
+</div>
+</div>
+<!-- Stat 3: Badges Earned -->
+<div class="flex flex-col items-center justify-between px-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant h-8 flex items-center leading-tight">Badges Earned</span>
+<div class="my-2">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center clay-token mx-auto text-secondary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">5</span>
+</div>
+</div>
+</section>
+<!-- Section: Badges Grid (Tactile Circular Badges) -->
+<section class="flex flex-col gap-2.5">
+<div class="flex justify-between items-center px-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">
+            Badges
+          </h2>
+<button class="text-primary font-label-md text-label-md hover:underline font-bold transition-all" type="button">
+            See all
+          </button>
+</div>
+<!-- 4 Badges Row / Grid -->
+<div class="grid grid-cols-4 gap-2.5">
+<!-- Badge 1: First Steps -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim/40 clay-surface flex items-center justify-center border-2 border-white relative group-hover:scale-105 active:scale-95 transition-transform duration-200">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white clay-token">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="absolute -bottom-1 bg-amber-400 text-on-tertiary-fixed rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[10px] block" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="mt-2 text-center text-label-sm font-label-sm text-on-surface leading-tight">First Steps</span>
+</div>
+<!-- Badge 2: Math Genius -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed/40 clay-surface flex items-center justify-center border-2 border-white relative group-hover:scale-105 active:scale-95 transition-transform duration-200">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed font-headline-sm text-headline-sm font-extrabold clay-token">
+                123
+              </div>
+<div class="absolute -bottom-1 bg-amber-400 text-on-tertiary-fixed rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[10px] block" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="mt-2 text-center text-label-sm font-label-sm text-on-surface leading-tight">Math Genius</span>
+</div>
+<!-- Badge 3: Science Star -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/40 clay-surface flex items-center justify-center border-2 border-white relative group-hover:scale-105 active:scale-95 transition-transform duration-200">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container clay-token">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<div class="absolute -bottom-1 bg-amber-400 text-on-tertiary-fixed rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[10px] block" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="mt-2 text-center text-label-sm font-label-sm text-on-surface leading-tight">Science Star</span>
+</div>
+<!-- Badge 4: Story Lover -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-high clay-surface flex items-center justify-center border-2 border-white relative group-hover:scale-105 active:scale-95 transition-transform duration-200">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-white clay-token">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<div class="absolute -bottom-1 bg-amber-400 text-on-tertiary-fixed rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[10px] block" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="mt-2 text-center text-label-sm font-label-sm text-on-surface leading-tight">Story Lover</span>
+</div>
+</div>
+</section>
+<!-- Section: Weekly Challenge (Positive Reinforcement, Anxiety-Free) -->
+<section class="flex flex-col gap-2.5 pb-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface px-1 tracking-tight">
+          Weekly Challenge
+        </h2>
+<!-- Chunky Soft Challenge Card -->
+<div class="bg-surface-container-lowest rounded-lg p-4 clay-surface flex items-center gap-3.5 relative overflow-hidden border border-surface-container-low">
+<!-- Friendly 3D Green Companion Creature -->
+<div class="w-14 h-14 flex-shrink-0 relative">
+<img alt="Weekly Challenge Companion" class="w-full h-full object-contain filter drop-shadow select-none pointer-events-none" data-alt="A small friendly 3D clay-style green round creature monster with cheerful wide eyes, squishy cheeks, and tiny playful antennae. Photographed with soft studio lights, warm rim highlights, and calm tactile textures designed to soothe young learners with ADHD." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByoGPcwTA-EB6Y3BPJYqpHCK0K_DK529prXCmwNhHQF6GKbsgGzuL04u5UqqCeEAFjUYvkqOs18PxT1qky2QVXjhRJMs6q7FTDzcplMZvmBMa_Ade8MAlt12IvkNvZho9z_0K8KFmRpF69f7aeqCGdrVr9Xfk3gYFfvjjkoVzRoWMT7ycEMxvRueaCWAeCMPTGklyO05Rqm6vPhc-IgSyquf6a7cRR0_V9QtvJQiY"/>
+</div>
+<!-- Challenge Details & Progress Slider -->
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<p class="font-headline-sm text-[15px] text-on-surface font-bold truncate">
+                Complete 10 lessons this week
+              </p>
+<span class="text-label-sm font-label-sm text-primary font-extrabold ml-1">
+                6/10
+              </span>
+</div>
+<!-- Tactile 16px Capsule Progress Bar with Pill Slider -->
+<div class="w-full h-3.5 bg-surface-container rounded-full p-0.5 relative shadow-inner overflow-hidden">
+<div class="h-full bg-primary-container rounded-full relative transition-all duration-500 ease-out" style="width: 60%;">
+<div class="absolute inset-0 bg-white/20 rounded-full"></div>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant font-body-md mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">eco</span>
+              Zero rush • Take breaks whenever you like!
+            </p>
+</div>
+<!-- Tactile 3D Pink Gift Box / Reward Token -->
+<div class="w-12 h-12 flex-shrink-0 flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-300 clay-token flex items-center justify-center text-white border-2 border-white">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">redeem</span>
+</div>
+<span class="absolute -top-1 -right-1 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mandatory Shared Component Blueprint from JSON) -->
+<!-- Destination 4: "Rewards" is ACTIVE, adhering to exact JSON mapping & classes -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto bg-surface-container-lowest/90 backdrop-blur-lg rounded-full shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low">
+<!-- Tab 1: Home -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#home">
+<span class="material-symbols-outlined text-[24px]">cottage</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Tab 2: Learn -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#learn">
+<span class="material-symbols-outlined text-[24px]">local_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<!-- Tab 3: Games -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#games">
+<span class="material-symbols-outlined text-[24px]">sports_esports</span>
+<span class="text-label-sm font-label-sm mt-0.5">Games</span>
+</a>
+<!-- Tab 4: Rewards (ACTIVE TAB - Strict adherence to style_active_navigation) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)] hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#rewards">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Rewards</span>
+</a>
+<!-- Tab 5: Profile -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5" href="#profile">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+    // Gentle kinesthetic feedback for ADHD learners
+    document.querySelectorAll('button, a, .group').forEach(element => {
+      element.addEventListener('click', () => {
+        if ('vibrate' in navigator) {
+          navigator.vibrate(15);
+        }
+      });
+    });
+  </script>
+</body></html>

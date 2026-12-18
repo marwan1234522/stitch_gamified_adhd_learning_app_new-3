@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Parent Zone - Adventure Learner</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#0d1c2e",
+            "outline-variant": "#c7c4d7",
+            "on-error": "#ffffff",
+            "inverse-surface": "#233144",
+            "tertiary-container": "#a36700",
+            "error-container": "#ffdad6",
+            "surface-container": "#e6eeff",
+            "on-primary-fixed": "#07006c",
+            "on-primary": "#ffffff",
+            "primary-container": "#6063ee",
+            "on-secondary-container": "#004d6a",
+            "surface-variant": "#d5e3fc",
+            "on-surface": "#0d1c2e",
+            "on-secondary-fixed-variant": "#004c69",
+            "surface-container-high": "#dce9ff",
+            "on-tertiary-container": "#fffbff",
+            "secondary": "#00668a",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-tint": "#494bd6",
+            "tertiary": "#825100",
+            "outline": "#767586",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-fixed-dim": "#7bd0ff",
+            "inverse-primary": "#c0c1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "surface": "#f8f9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-bright": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f8f9ff",
+            "surface-container-highest": "#d5e3fc",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            "secondary-fixed": "#c4e7ff",
+            "on-error-container": "#93000a",
+            "secondary-container": "#40c2fd",
+            "on-surface-variant": "#464554",
+            "primary": "#4648d4",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-fixed-dim": "#c0c1ff",
+            "primary-fixed": "#e1e0ff",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#001e2c",
+            "surface-dim": "#ccdbf3",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-md": "2rem",
+            "space-xl": "2.5rem",
+            "space-md": "1.25rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.375rem",
+            "space-sm": "0.75rem",
+            "space-lg": "1.75rem",
+            "gutter-md": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Quicksand"],
+            "headline-xl": ["Quicksand"],
+            "body-md": ["Nunito Sans"],
+            "headline-lg": ["Quicksand"],
+            "headline-xl-mobile": ["Quicksand"],
+            "body-lg": ["Nunito Sans"],
+            "label-sm": ["Quicksand"],
+            "label-md": ["Quicksand"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
+    /* Tactile Claymorphism Utilities */
+    .clay-surface {
+      background: #ffffff;
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -3px -4px 6px rgba(70, 72, 212, 0.04),
+        0 12px 24px -6px rgba(70, 72, 212, 0.08);
+    }
+    .clay-hero-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f4ff 100%);
+      box-shadow: 
+        inset 2px 3px 6px rgba(255, 255, 255, 1),
+        inset -3px -4px 8px rgba(70, 72, 212, 0.08),
+        0 16px 32px -8px rgba(70, 72, 212, 0.12);
+    }
+    .clay-stat-star {
+      background: linear-gradient(135deg, #fffdf2 0%, #fff6d9 100%);
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -2px -3px 5px rgba(217, 119, 6, 0.08),
+        0 8px 16px -4px rgba(245, 158, 11, 0.12);
+    }
+    .clay-stat-streak {
+      background: linear-gradient(135deg, #fff7f2 0%, #ffede0 100%);
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -2px -3px 5px rgba(234, 88, 12, 0.08),
+        0 8px 16px -4px rgba(249, 115, 22, 0.12);
+    }
+    .clay-stat-quest {
+      background: linear-gradient(135deg, #f7f6ff 0%, #eceafe 100%);
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -2px -3px 5px rgba(70, 72, 212, 0.08),
+        0 8px 16px -4px rgba(70, 72, 212, 0.12);
+    }
+    .clay-pill-active {
+      background: #4648d4;
+      box-shadow: 
+        inset 1px 2px 3px rgba(255, 255, 255, 0.4),
+        inset -1px -2px 3px rgba(7, 0, 108, 0.3),
+        0 4px 10px rgba(70, 72, 212, 0.3);
+    }
+    .clay-pill-inactive {
+      background: #ffffff;
+      box-shadow: 
+        inset 1px 2px 2px rgba(255, 255, 255, 0.9),
+        0 2px 6px rgba(70, 72, 212, 0.05);
+    }
+    .clay-btn-push {
+      box-shadow: 
+        inset 2px 3px 4px rgba(255, 255, 255, 0.4),
+        0 6px 14px -2px rgba(70, 72, 212, 0.35);
+      border-bottom: 4px solid #2f2ebe;
+      transition: all 0.15s ease-out;
+    }
+    .clay-btn-push:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 
+        inset 1px 2px 3px rgba(0, 0, 0, 0.2),
+        0 2px 6px rgba(70, 72, 212, 0.2);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen pb-32">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md shadow-[0_4px_16px_rgba(70,72,212,0.06)]">
+<div class="flex justify-between items-center w-full px-space-md py-space-sm max-w-lg mx-auto">
+<div class="flex items-center gap-space-sm">
+<!-- Back Navigation Pill -->
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-[0_4px_12px_rgba(70,72,212,0.08)] hover:scale-105 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+          My Adventure Profile
+        </h1>
+</div>
+<!-- Settings Icon Pill -->
+<button aria-label="Settings" class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-outline hover:text-primary shadow-[0_4px_12px_rgba(70,72,212,0.08)] hover:scale-105 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTAINER -->
+<main class="max-w-lg mx-auto px-space-md pt-4 space-y-5">
+<!-- HERO PROFILE CARD -->
+<section class="clay-hero-card rounded-lg p-5 border-2 border-surface-container-lowest relative overflow-hidden">
+<!-- Ambient playful glow circles -->
+<div class="absolute -top-12 -right-12 w-36 h-36 bg-primary-fixed/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-8 -left-8 w-28 h-28 bg-secondary-fixed/50 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-4 relative z-10">
+<!-- 3D Kid Explorer Avatar -->
+<div class="relative shrink-0">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary via-secondary-container to-primary-fixed shadow-[0_8px_20px_rgba(70,72,212,0.2)]">
+<img class="w-full h-full rounded-full object-cover bg-surface-container-lowest" data-alt="A cheerful 3D stylized kid explorer avatar with friendly expression wearing bright yellow wireless headphones and a soft lavender adventure cap. The character is rendered in smooth tactile claymorphic matte texture with gentle studio lighting and soft pastel hues, smiling directly at the camera with an uplifting demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsvb3NDbtlDVE7arRnAq6yPiwvYQVIVdgfBTggweukaVF03qXhFad15uQRkPKSxSfOR2CPbki4nK8lrjPNCfa5MLcO9JJ4jrlV-mAyNykRt8WwyoKMo7rb-t-MNl52d9ldQpjyB6710JmweYkc5jf6jAlqncalspjPIPgah8SCtatZzGvPy7yp4VnqIlYKm_4g3tXyBvHqnELXxtFjJxFUBT71QrnoDPuWLwuQ4ls"/>
+</div>
+<!-- Level 2 Star Pill Badge -->
+<div class="absolute -bottom-1 -right-1 bg-tertiary-fixed border-2 border-surface-container-lowest rounded-full px-2 py-0.5 shadow-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed font-bold">2</span>
+</div>
+</div>
+<!-- Name & Explorer Title -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface truncate">Marion 🌟</h2>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 mt-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold shadow-[inset_1px_1px_2px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">explore</span>
+            Level 2 Focus Explorer
+          </div>
+<p class="font-body-md text-body-md text-outline mt-1 font-medium">Daily Streak Master 🚀</p>
+</div>
+</div>
+<!-- XP Progress Track -->
+<div class="mt-5 pt-4 border-t border-surface-container/60 relative z-10">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            Focus Energy XP
+          </span>
+<span class="font-label-sm text-label-sm text-primary font-bold">350 / 500 XP to Level 3</span>
+</div>
+<!-- Chunky 16px capsule progress bar -->
+<div class="h-4 w-full bg-surface-container rounded-full p-0.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] relative overflow-hidden flex items-center">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full transition-all duration-500 ease-out shadow-[0_2px_6px_rgba(70,72,212,0.3)] flex items-center justify-end pr-1" style="width: 70%;">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest/80 animate-pulse"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-1.5 text-[11px] font-bold text-outline font-headline-sm">
+<span>Level 2</span>
+<span class="flex items-center gap-0.5 text-primary">
+            Next Reward: Space Cadet Badge
+            <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">lock</span>
+</span>
+<span>Level 3</span>
+</div>
+</div>
+</section>
+<!-- QUICK STATS TRIO -->
+<section>
+<div class="grid grid-cols-3 gap-3">
+<!-- Stat 1: Total Stars -->
+<div class="clay-stat-star rounded-lg p-3 text-center border border-tertiary-fixed/60 flex flex-col items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-tertiary-fixed leading-tight">120</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold tracking-tight mt-0.5">Total Stars</span>
+</div>
+<!-- Stat 2: Streak -->
+<div class="clay-stat-streak rounded-lg p-3 text-center border border-[#ffd8c4] flex flex-col items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-[#ffe3d1] flex items-center justify-center text-[#d9531e] mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-[#94310a] leading-tight">7 Days</span>
+<span class="font-label-sm text-label-sm text-[#b03d0d] font-bold tracking-tight mt-0.5">Streak</span>
+</div>
+<!-- Stat 3: Quests Won -->
+<div class="clay-stat-quest rounded-lg p-3 text-center border border-primary-fixed flex flex-col items-center justify-center">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary-fixed leading-tight">24</span>
+<span class="font-label-sm text-label-sm text-primary font-bold tracking-tight mt-0.5">Quests Won</span>
+</div>
+</div>
+</section>
+<!-- SENSORY & ADHD PREFERENCES SECTION -->
+<section class="clay-surface rounded-lg p-5 border border-surface-container-low space-y-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">headphones</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Sensory &amp; Focus Preferences 🎧</h3>
+<p class="font-body-md text-body-md text-outline">Tailor visual pace and auditory calm</p>
+</div>
+</div>
+<div class="divide-y divide-surface-container/70">
+<!-- Toggle Row 1: Calm Mode -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="flex-1 pr-2">
+<p class="font-headline-sm text-[15px] font-bold text-on-surface">Calm Mode (Reduce Animations)</p>
+<p class="font-body-md text-body-md text-outline">Softer motion for easy focus</p>
+</div>
+<!-- Tactile Chunky Purple Toggle (ON) -->
+<button aria-checked="true" class="w-14 h-8 bg-primary rounded-full p-1 relative transition-colors duration-200 shadow-[inset_0_2px_4px_rgba(7,0,108,0.25)] flex items-center" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest shadow-[0_2px_4px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.9)] translate-x-6 transform transition-transform duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xs font-bold">check</span>
+</span>
+</button>
+</div>
+<!-- Toggle Row 2: Background Zen Sounds -->
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div class="flex-1 pr-2">
+<p class="font-headline-sm text-[15px] font-bold text-on-surface">Background Zen Sounds</p>
+<p class="font-body-md text-body-md text-outline">Gentle nature &amp; white noise</p>
+</div>
+<!-- Tactile Chunky Toggle (OFF) -->
+<button aria-checked="false" class="w-14 h-8 bg-surface-container-high rounded-full p-1 relative transition-colors duration-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)] flex items-center" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest shadow-[0_2px_4px_rgba(0,0,0,0.15)] translate-x-0 transform transition-transform duration-200"></span>
+</button>
+</div>
+<!-- Break Reminder Interval Selector -->
+<div class="pt-4 space-y-2.5">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-[15px] font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">timer</span>
+              Take a break every
+            </label>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">Recommended</span>
+</div>
+<!-- Selectable Chunky Pills -->
+<div class="grid grid-cols-3 gap-2.5">
+<button class="clay-pill-inactive py-2.5 px-3 rounded-full border border-surface-container text-on-surface font-label-md text-label-md font-bold hover:scale-102 active:scale-95 transition-all text-center" type="button">
+              10 min
+            </button>
+<button class="clay-pill-active py-2.5 px-3 rounded-full text-on-primary font-label-md text-label-md font-bold ring-2 ring-primary-container active:scale-95 transition-all text-center flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              15 min
+            </button>
+<button class="clay-pill-inactive py-2.5 px-3 rounded-full border border-surface-container text-on-surface font-label-md text-label-md font-bold hover:scale-102 active:scale-95 transition-all text-center" type="button">
+              20 min
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- PARENTAL GATE CARD -->
+<section class="bg-gradient-to-br from-[#eff4ff] to-[#e4ecfc] rounded-lg p-5 border-2 border-primary-fixed shadow-[0_12px_24px_-6px_rgba(70,72,212,0.12)] space-y-3.5">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Parent Dashboard 🔒</h3>
+<span class="bg-surface-container-lowest font-label-sm text-[10px] text-primary px-2 py-0.5 rounded-full font-bold shadow-xs">Secured</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            View focus time, milestone reports &amp; adjust difficulty
+          </p>
+</div>
+</div>
+<!-- Tactile Gate Button -->
+<button class="w-full clay-btn-push bg-primary text-on-primary rounded-full py-3.5 px-5 font-headline-sm text-[15px] font-bold flex items-center justify-center gap-2 group hover:scale-[1.01] duration-150">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+<span>Enter Parent Zone (Hold 3s)</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</section>
+</main>
+<!-- PERSISTENT BOTTOM NAVIGATION BAR -->
+<!-- Shared Components JSON Implementation: 
+       Active state is Profile (index 4).
+       Keys applied:
+       - style_shell_layout: "fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto"
+       - style_component_shape: "fixed bottom-4 inset-x-4 rounded-full max-w-md mx-auto"
+       - style_bg_color: "bg-surface-container-lowest/90 dark:bg-surface-container-highest/90 backdrop-blur-lg"
+       - style_separation_logic: "shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low dark:ring-surface-container"
+       - style_active_navigation: "flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-on-primary-fixed dark:text-on-primary-container rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)]"
+       - style_inactive_navigation: "flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5"
+       - style_universal_hover: "hover:scale-105 transition-transform duration-200"
+       - style_interactions: "active:scale-90 active:translate-y-0.5 transition-all duration-150"
+  -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-4 inset-x-4 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto rounded-full bg-surface-container-lowest/90 backdrop-blur-lg shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low">
+<!-- Tab 0: Home -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#home">
+<span class="material-symbols-outlined text-2xl">cottage</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<!-- Tab 1: Learn -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#learn">
+<span class="material-symbols-outlined text-2xl">local_library</span>
+<span class="font-label-sm text-label-sm mt-0.5">Learn</span>
+</a>
+<!-- Tab 2: Games -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#games">
+<span class="material-symbols-outlined text-2xl">sports_esports</span>
+<span class="font-label-sm text-label-sm mt-0.5">Games</span>
+</a>
+<!-- Tab 3: Rewards -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#rewards">
+<span class="material-symbols-outlined text-2xl">military_tech</span>
+<span class="font-label-sm text-label-sm mt-0.5">Rewards</span>
+</a>
+<!-- Tab 4: Profile (ACTIVE) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)] hover:scale-105 transition-transform duration-200 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#profile">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-0.5 font-bold">Profile</span>
+</a>
+</nav>
+</body></html>

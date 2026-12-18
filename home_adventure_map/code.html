@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ADHD Sensory Learning Dashboard</title>
+<!-- Google Fonts: Quicksand & Nunito Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dce9ff",
+            "surface-container": "#e6eeff",
+            "secondary-fixed-dim": "#7bd0ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error": "#ffffff",
+            "surface-variant": "#d5e3fc",
+            "tertiary-fixed": "#ffddb8",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#004d6a",
+            "error-container": "#ffdad6",
+            "secondary": "#00668a",
+            "surface-container-low": "#eff4ff",
+            "tertiary": "#825100",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#fffbff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary-fixed-variant": "#653e00",
+            "error": "#ba1a1a",
+            "surface-bright": "#f8f9ff",
+            "background": "#f8f9ff",
+            "surface-tint": "#494bd6",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "outline-variant": "#c7c4d7",
+            "secondary-container": "#40c2fd",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#464554",
+            "inverse-on-surface": "#eaf1ff",
+            "primary": "#4648d4",
+            "inverse-surface": "#233144",
+            "primary-container": "#6063ee",
+            "primary-fixed-dim": "#c0c1ff",
+            "secondary-fixed": "#c4e7ff",
+            "on-secondary-fixed": "#001e2c",
+            "on-secondary-fixed-variant": "#004c69",
+            "tertiary-container": "#a36700",
+            "on-primary-fixed": "#07006c",
+            "outline": "#767586",
+            "on-background": "#0d1c2e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0d1c2e",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#ccdbf3",
+            "inverse-primary": "#c0c1ff",
+            "surface-container-highest": "#d5e3fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.25rem",
+            "gutter": "1rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.75rem",
+            "gutter-md": "1.5rem",
+            "margin-md": "2rem",
+            "space-xs": "0.375rem",
+            "space-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Quicksand"],
+            "headline-xl-mobile": ["Quicksand"],
+            "label-sm": ["Quicksand"],
+            "body-lg": ["Nunito Sans"],
+            "headline-lg": ["Quicksand"],
+            "body-md": ["Nunito Sans"],
+            "label-md": ["Quicksand"],
+            "headline-xl": ["Quicksand"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Claymorphic & tactile sensory tokens */
+    .clay-card {
+      box-shadow: 
+        0 12px 24px -6px rgba(70, 72, 212, 0.12),
+        inset 2px 3px 4px rgba(255, 255, 255, 0.9),
+        inset -3px -4px 6px rgba(70, 72, 212, 0.05);
+    }
+    
+    .clay-card-lavender {
+      box-shadow: 
+        0 16px 28px -6px rgba(96, 99, 238, 0.25),
+        inset 2px 3px 6px rgba(255, 255, 255, 0.5),
+        inset -2px -4px 6px rgba(47, 46, 190, 0.25);
+    }
+
+    .clay-btn-primary {
+      box-shadow: 
+        0 8px 18px -4px rgba(70, 72, 212, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .clay-btn-secondary {
+      box-shadow: 
+        0 6px 14px -3px rgba(0, 102, 138, 0.15),
+        inset 1px 2px 3px rgba(255, 255, 255, 0.9),
+        inset -1px -2px 3px rgba(123, 208, 255, 0.2);
+    }
+
+    .clay-badge {
+      box-shadow: 
+        0 6px 12px -2px rgba(130, 81, 0, 0.15),
+        inset 1px 2px 3px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Soft organic bouncing micro-animation */
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float-slow {
+      animation: gentle-float 3s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Container -->
+<div class="w-full max-w-md bg-surface min-h-screen relative pb-28 flex flex-col shadow-2xl">
+<!-- TopAppBar Component (from JSON) -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md shadow-[0_4px_16px_rgba(70,72,212,0.06)] px-space-md py-space-sm flex justify-between items-center transition-all">
+<div class="flex items-center gap-space-sm">
+<!-- 3D Mascot Avatar -->
+<div class="relative w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-primary-fixed via-surface-container-lowest to-secondary-fixed shadow-sm">
+<img alt="Smiling 3D child avatar with friendly expression" class="w-full h-full object-cover rounded-full" data-alt="A smiling cute friendly 3D cartoon child avatar boy with playful hair, smooth claymorphic styling, warm skin tones, soft soothing studio lighting, pastel colors matching restorative playful neurodiverse educational design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1RHIhT_yN-vBhsdmGtbm0L_BHDqSByyw1ItGMwbsBPjcjlDHnSbfT0xIkzRwNBWclwpaiVkunmijJrGn_-qWNe7PCaYjU-IYYc29FCfokP1Ht93x5jy4yIH2S-ymvTBKx7Tc69EBkfpkqwfKijYY0cNpq_PZWq7F83cEZSNzDss2zJWnIuqq7b3g5m-pCjEGBSj5nRCHz1A23RQfYtxTrz7oJvdauO8SHl0X59_Q"/>
+<div class="absolute -bottom-0.5 -right-0.5 bg-primary rounded-full w-4 h-4 flex items-center justify-center text-surface-container-lowest text-[10px] font-bold shadow-xs">
+            1
+          </div>
+</div>
+<div class="flex flex-col">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+            Hi, Champ! 👋
+          </h1>
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-outline">Level 1 Explorer</span>
+</div>
+</div>
+</div>
+<!-- Trailing Badges: Star Score & Notification Icon -->
+<div class="flex items-center gap-space-xs">
+<div class="clay-badge bg-tertiary-fixed text-on-tertiary-fixed px-space-sm py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary font-bold" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed font-bold">120</span>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:scale-105 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Sensory Content Canvas -->
+<main class="flex-1 px-space-md py-space-sm space-y-space-md">
+<!-- Daily Goal Card: Tactile Marshmallow Violet Module -->
+<section class="clay-card-lavender bg-primary-container text-on-primary-container rounded-lg p-space-md relative overflow-hidden">
+<!-- Calming decorative background shapes -->
+<div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10 blur-sm pointer-events-none"></div>
+<div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-primary/20 blur-md pointer-events-none"></div>
+<div class="relative z-10 flex items-center justify-between">
+<div class="space-y-1 max-w-[62%]">
+<div class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest font-bold">Daily Goal</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-surface-container-lowest font-bold">Keep it up!</h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-snug">You're doing great today.</p>
+</div>
+<!-- Tactile 3D Star Mascot -->
+<div class="animate-float-slow w-16 h-16 relative flex items-center justify-center">
+<img alt="Smiling 3D star mascot" class="w-full h-full object-contain filter drop-shadow-md" data-alt="A happy cute squishy 3D clay star mascot character with adorable smiling cartoon face, chubby arms waving, gleaming golden pastel yellow hue, studio light reflection, friendly educational companion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRX8VlncWdwJ4OYRKHDVRWNguqisNvcam4iwOZeRril3VIvxa-keQsZjvGoAP8b5YgDp73-Y0MZXKMY_cOj5nHVnZeoSTYPYqYuRbOlHveKfvGhzfZ8k98JEobXSSyiVNDKTzBSVAZtN4Wnu9PPo17Y0LtoPAmgjo-hVjcK9_soWF_aeGshKqRiJi70Vp25Zef-chvQb5Wjday22XOrLjll6VxzSDyvShAfhknhos"/>
+</div>
+</div>
+<!-- Chunky Tactile Progress Bar -->
+<div class="mt-4 pt-2 border-t border-white/15">
+<div class="flex justify-between items-center mb-1.5">
+<span class="font-label-sm text-label-sm text-surface-container-lowest/90 font-semibold">Progress</span>
+<span class="font-label-md text-label-md text-surface-container-lowest font-extrabold bg-white/15 px-2 py-0.5 rounded-full">3 / 5 Lessons Done</span>
+</div>
+<!-- Tactile Progress Track -->
+<div class="w-full h-3.5 bg-primary/40 rounded-full p-0.5 shadow-inner">
+<div class="h-full bg-secondary-fixed rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)] transition-all duration-500 ease-out" style="width: 60%;"></div>
+</div>
+</div>
+</section>
+<!-- Sensory Filter Capsules (Gamified Category Pods) -->
+<section>
+<div class="flex items-center justify-between gap-2 overflow-x-auto py-1 no-scrollbar">
+<!-- Active Filter -->
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-full bg-primary text-surface-container-lowest font-label-md text-label-md shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="explore" data-weight="fill" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>Map</span>
+</button>
+<!-- Inactive Filters -->
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="calculate">calculate</span>
+<span>Math</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="auto_stories">auto_stories</span>
+<span>Stories</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px] text-tertiary" data-icon="palette">palette</span>
+<span>Art</span>
+</button>
+</div>
+</section>
+<!-- Central Adventure Journey Map (Tactile Stepping Stones Path) -->
+<section class="clay-card bg-surface-container-lowest rounded-lg p-space-md relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Adventure Path</h3>
+<p class="font-body-md text-body-md text-outline">Tap a stepping stone island to play!</p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-primary px-2.5 py-1 rounded-full font-bold">
+            Chapter 1
+          </span>
+</div>
+<!-- The Stepping Stone Curved Journey Canvas -->
+<div class="relative py-2 px-2 flex flex-col gap-6">
+<!-- Island Node 1: Completed / In Progress Jungle Explorer -->
+<div class="relative flex items-center justify-between bg-surface-container-low/70 rounded-lg p-space-sm border-2 border-surface-container transition-all hover:scale-[1.02] active:scale-95 cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container-lowest shadow-sm p-1.5 flex items-center justify-center relative">
+<img alt="Jungle lion badge" class="w-full h-full object-contain" data-alt="A cute friendly 3D clay lion mascot explorer wearing a safari hat, lush green jungle leaves background, vibrant soothing warm tones, round edges tactile preschool learning design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZQCFJ7312pi_nBX3XDF565yEaITP1J9Uz61qjPHfD6fMOlpoJZkMGDc92v46vr7esdDFQbiyfIbF3ZwViIXuyphGhoPBb_mXmVBCeCCvJUr7TK7XM_iW84gkMHvr4bU-oYOhaudxaRkimVWexnru6C6q7YhKQeYRpP5hejd8iH730Fv7201gANY1cteMmEfOTIKdAqVa8wz9uo53veEDWrGCVrtN0dJYS2BzCMrg"/>
+<span class="absolute -top-1 -right-1 bg-surface-tint text-surface-container-lowest rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold">
+                  ✓
+                </span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline font-semibold">Stage 1</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Jungle Explorer 🌴</h4>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 60%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">60%</span>
+</div>
+</div>
+</div>
+<!-- Chunky Play Action Pod -->
+<button aria-label="Play Jungle Explorer" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[22px]" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Connector Path Visual (Tactile stepping dots) -->
+<div class="flex justify-center -my-3 gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+</div>
+<!-- Island Node 2: CURRENT ACTIVE NODE (Dino Math Quest) -->
+<div class="relative bg-gradient-to-r from-secondary-fixed/50 to-surface-container-low rounded-lg p-space-sm border-2 border-secondary-container shadow-[0_8px_20px_-4px_rgba(64,194,253,0.3)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer ring-4 ring-secondary-container/20">
+<div class="absolute -top-3 left-4 bg-secondary text-surface-container-lowest px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+              Current Quest
+            </div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 h-16 rounded-lg bg-surface-container-lowest shadow-sm p-1 flex items-center justify-center">
+<img alt="Cute Dinosaur Math Quest" class="w-full h-full object-contain" data-alt="A super friendly cute little green 3D clay dinosaur smiling and counting numbers, tactile rounded toy aesthetic, high quality soft clay render, pastel blue background, ADHD friendly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuQYGs-MHwZbpE71qRd9ORhhUQFPKMgiAZYKV2Edt64bzxIGuEmfuwYMFSCcevzeOlpFLPDbFGqE5rcXtBqt0yVNAPpfHIvFMtyWnu_IBy28w6Z3qP4NQ61E77Eo4zLSIjfnU7GOdcspftcizRRp36WW_5b9v026WtBnp1Xrun7tPEIZ_GzDnqCBZGsoZYBKa4yBx3yecTRU8dnyU0WqYJ3C4x1RD2C4e-o00rfa0"/>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Stage 2 • Numbers 1-10</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Dino Math Quest 🦖</h4>
+<p class="font-body-md text-body-md text-outline">Ready to jump in!</p>
+</div>
+</div>
+<!-- Primary Chunky Interactive Button -->
+<button aria-label="Start Dino Math Quest" class="clay-btn-primary px-3.5 py-2.5 rounded-full bg-primary border-b-4 border-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1 active:translate-y-1 transition-all">
+<span>Go</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Connector Path Visual -->
+<div class="flex justify-center -my-3 gap-2">
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+<span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+</div>
+<!-- Island Node 3: Locked / Starry Sky Node -->
+<div class="flex items-center justify-between bg-surface-container-lowest/50 rounded-lg p-space-sm border border-outline-variant/40 opacity-75">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low p-1.5 flex items-center justify-center">
+<img alt="Starry Rocket Next Island" class="w-full h-full object-contain grayscale-[40%]" data-alt="A whimsical miniature 3D space rocket ship toy resting peacefully on a soft cloud, clay aesthetic, calm pastel violet and blue sky, gentle lighting, playful and soothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUYvNTGJAOzkuvFakgkJXzgsPJz-xQSw68ztXFYvCs0P1DRNyHiD5X9TV4Uqdf-W1YMWOqamAaMaNucZycfif70dm9mC9pEmfcumcL4HtZEXqko3rZ424e8s_HMN7NNSWvNvKdJUj_QyOxy8lt2vYlVOoJ4lrV6NxyKeunVE1Mgqz3DolUeFz4qfCA3M2m4juiuV42QNcPIeVUJ9F_ifoZHKgSzY0DQrDBXYxFv2A"/>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline">Stage 3 • Next Up</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface-variant font-semibold">Starry Sky 🚀</h4>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Action Blocks (Kinesthetic & Restorative Choices) -->
+<section class="grid grid-cols-2 gap-space-sm">
+<!-- Big Play Action Button: Continue Learning -->
+<button class="clay-btn-primary col-span-1 bg-primary text-on-primary p-space-sm rounded-lg flex flex-col justify-between items-start text-left border-b-4 border-on-primary-fixed-variant active:translate-y-1 transition-transform">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-surface-container-lowest mb-2 shadow-xs">
+<span class="material-symbols-outlined text-[24px]" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed font-bold">Resume</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-tight">Continue Learning</h4>
+</div>
+</button>
+<!-- Sensory Reset: Calming Break Button (Mint & Turquoise Restorative Pod) -->
+<button class="clay-btn-secondary col-span-1 bg-surface-container-high text-on-secondary-container p-space-sm rounded-lg flex flex-col justify-between items-start text-left border-b-4 border-secondary-container active:translate-y-1 transition-transform">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary mb-2 shadow-xs">
+<span class="material-symbols-outlined text-[24px]" data-icon="self_improvement">self_improvement</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Sensory Reset</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-secondary-container leading-tight">Take a Calm Break 🧘</h4>
+</div>
+</button>
+</section>
+<!-- Weekly Streak & Encouragement Strip (Zero Anxiety Micro-Goal) -->
+<section class="clay-card bg-surface-container-lowest rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">7 Days in a Row!</h4>
+<p class="font-body-md text-body-md text-outline">You are making super progress!</p>
+</div>
+</div>
+<div class="flex -space-x-1">
+<span class="w-6 h-6 rounded-full bg-primary text-surface-container-lowest flex items-center justify-center text-[10px] font-bold shadow-xs">M</span>
+<span class="w-6 h-6 rounded-full bg-primary text-surface-container-lowest flex items-center justify-center text-[10px] font-bold shadow-xs">T</span>
+<span class="w-6 h-6 rounded-full bg-primary text-surface-container-lowest flex items-center justify-center text-[10px] font-bold shadow-xs">W</span>
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-[10px] font-bold shadow-xs">★</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component (from JSON) -->
+<!-- Destination count: 5. Labels: Home, Learn, Games, Rewards, Profile. Active intent: Home -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto bg-surface-container-lowest/90 backdrop-blur-lg rounded-full shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low">
+<!-- Tab 1: Home (Active destination matching current adventure map intent) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)] hover:scale-105 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="cottage" data-weight="fill" style="font-variation-settings: 'FILL' 1;">cottage</span>
+<span class="font-label-sm text-label-sm font-bold">Home</span>
+</a>
+<!-- Tab 2: Learn -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="local_library">local_library</span>
+<span class="font-label-sm text-label-sm">Learn</span>
+</a>
+<!-- Tab 3: Games -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-sm text-label-sm">Games</span>
+</a>
+<!-- Tab 4: Rewards -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="military_tech">military_tech</span>
+<span class="font-label-sm text-label-sm">Rewards</span>
+</a>
+<!-- Tab 5: Profile -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 hover:scale-105 active:scale-90 active:translate-y-0.5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

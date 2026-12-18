@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Focus Quest - Math Adventure</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Typography: Quicksand (Headlines/Labels) & Nunito Sans (Body) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#dce9ff",
+            "surface-container": "#e6eeff",
+            "secondary-fixed-dim": "#7bd0ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error": "#ffffff",
+            "surface-variant": "#d5e3fc",
+            "tertiary-fixed": "#ffddb8",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#004d6a",
+            "error-container": "#ffdad6",
+            "secondary": "#00668a",
+            "surface-container-low": "#eff4ff",
+            "tertiary": "#825100",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#fffbff",
+            "on-tertiary-fixed": "#2a1700",
+            "on-tertiary-fixed-variant": "#653e00",
+            "error": "#ba1a1a",
+            "surface-bright": "#f8f9ff",
+            "background": "#f8f9ff",
+            "surface-tint": "#494bd6",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "outline-variant": "#c7c4d7",
+            "secondary-container": "#40c2fd",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#464554",
+            "inverse-on-surface": "#eaf1ff",
+            "primary": "#4648d4",
+            "inverse-surface": "#233144",
+            "primary-container": "#6063ee",
+            "primary-fixed-dim": "#c0c1ff",
+            "secondary-fixed": "#c4e7ff",
+            "on-secondary-fixed": "#001e2c",
+            "on-secondary-fixed-variant": "#004c69",
+            "tertiary-container": "#a36700",
+            "on-primary-fixed": "#07006c",
+            "outline": "#767586",
+            "on-background": "#0d1c2e",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#0d1c2e",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#ccdbf3",
+            "inverse-primary": "#c0c1ff",
+            "surface-container-highest": "#d5e3fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.25rem",
+            "gutter": "1rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "space-lg": "1.75rem",
+            "gutter-md": "1.5rem",
+            "margin-md": "2rem",
+            "space-xs": "0.375rem",
+            "space-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Quicksand"],
+            "headline-xl-mobile": ["Quicksand"],
+            "label-sm": ["Quicksand"],
+            "body-lg": ["Nunito Sans"],
+            "headline-lg": ["Quicksand"],
+            "body-md": ["Nunito Sans"],
+            "label-md": ["Quicksand"],
+            "headline-xl": ["Quicksand"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-xl-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
+    /* Tactile sensory-friendly claymorphism shadows */
+    .clay-card {
+      box-shadow: 
+        inset 2px 3px 5px rgba(255, 255, 255, 0.95),
+        inset -2px -3px 5px rgba(70, 72, 212, 0.05),
+        0 12px 24px -6px rgba(70, 72, 212, 0.12);
+    }
+    
+    .clay-hero {
+      box-shadow: 
+        inset 2px 4px 6px rgba(255, 255, 255, 0.9),
+        inset -3px -4px 6px rgba(0, 102, 138, 0.1),
+        0 14px 28px -6px rgba(64, 194, 253, 0.25);
+    }
+
+    .clay-pill-active {
+      box-shadow: 
+        inset 1px 2px 3px rgba(255, 255, 255, 0.6),
+        0 6px 14px -3px rgba(70, 72, 212, 0.35);
+    }
+
+    .clay-pill-idle {
+      box-shadow: 
+        inset 1px 2px 3px rgba(255, 255, 255, 0.9),
+        0 4px 10px -2px rgba(118, 117, 134, 0.08);
+    }
+
+    .clay-action-btn {
+      box-shadow: 
+        inset 1px 2px 3px rgba(255, 255, 255, 0.5),
+        0 6px 16px -2px rgba(70, 72, 212, 0.3);
+    }
+
+    /* Subtle kinesthetic compression for neurodivergent focus */
+    .tap-squish {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .tap-squish:active {
+      transform: scale(0.94) translateY(2px);
+      box-shadow: inset 1px 2px 4px rgba(0,0,0,0.15), 0 2px 4px rgba(70, 72, 212, 0.15) !important;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed pb-28">
+<!-- Mobile Simulator Frame for high fidelity inspection -->
+<div class="max-w-md mx-auto min-h-screen relative flex flex-col px-4 pt-3">
+<!-- Top Status Bar & Header Navigation (Tactile, calm, non-distracting) -->
+<header class="flex items-center justify-between py-space-sm mb-2">
+<!-- Back Action Button -->
+<button aria-label="Go Back" class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center clay-pill-idle text-on-surface tap-squish border border-surface-container hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<!-- Screen Title with Emojis -->
+<div class="flex items-center space-x-1.5 bg-surface-container-lowest/80 px-4 py-1.5 rounded-full clay-pill-idle border border-surface-container/60">
+<h1 class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Math Quest</h1>
+<span aria-label="puzzle" class="text-lg" role="img">🧩</span>
+</div>
+<!-- Star Counter Balance (Instant Reward Anchor) -->
+<div class="flex items-center space-x-1.5 bg-surface-container-lowest px-3 py-1.5 rounded-full clay-pill-idle border border-tertiary-fixed-dim/40 tap-squish cursor-pointer">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-label-md text-on-surface">120</span>
+</div>
+</header>
+<!-- ADHD Main Canvas Container -->
+<main class="flex-1 flex flex-col space-y-5">
+<!-- Hero Banner: Visual Goal & Emotional Mascot Anchor -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-secondary-container via-surface-container-high to-surface-container-low p-5 clay-hero border border-white/70">
+<div class="relative z-10 max-w-[62%] space-y-1.5">
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-white/75 text-on-secondary-container text-label-sm font-label-sm tracking-wide">
+            DAILY DISCOVERY
+          </span>
+<h2 class="text-headline-lg font-headline-lg text-on-secondary-container leading-tight">
+            Let's Make Math Fun!
+          </h2>
+<div class="inline-flex items-center bg-white/90 px-3 py-1 rounded-full shadow-sm">
+<span class="text-label-md font-label-md text-primary font-bold">2 + 3 = 5 ✨</span>
+</div>
+</div>
+<!-- 3D Monster with chalkboard prompt asset -->
+<div class="absolute -right-3 -bottom-2 w-44 h-44 flex items-center justify-center pointer-events-none">
+<img class="w-full h-full object-contain filter drop-shadow-md transform hover:scale-105 transition-transform duration-300" data-alt="A friendly, smiling 3D claymation purple monster holding a small green wooden chalkboard that reads 2 plus 3 equals 5 in chalk. Rendered with soft tactile lighting, marshmallow rounded geometry, warm ambient clay shadows, and soothing pastel hues fitting a restorative kids educational game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3I91pAQMREuVXBJmFNJSYzIFFUJ3KhNi6gUR47iKXrrnnUc7K9mRYbSmYF5RCq659HyY1NA7kBGPN8QRQan39xs29ooKJV4wrFfhXcVSWskEqFAakdeQ55JcebuQf4q_EcihE7BtL2nRDcnPiLAjC3Gz2o7Uw5YQEqXUwwDJtCcTpYv_Ed4oR2KnVlvJXrEozfU9FFv7JC8ttHT9o4AXVRXT5P3QA65bzDc1elgY"/>
+</div>
+</section>
+<!-- Category Selector Pills (Tactile filter bar with generous touch targets) -->
+<section aria-label="Quest categories" class="pt-1">
+<div class="flex items-center space-x-2.5 overflow-x-auto no-scrollbar py-1 px-0.5">
+<!-- Active Pill: All -->
+<button class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-label-md font-label-md clay-pill-active border-b-2 border-primary-container tap-squish flex items-center space-x-1 shrink-0">
+<span>All</span>
+</button>
+<!-- Idle Pill: Basics -->
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface text-label-md font-label-md clay-pill-idle border border-surface-container tap-squish shrink-0 transition-colors">
+<span>Basics</span>
+</button>
+<!-- Idle Pill: Numbers -->
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface text-label-md font-label-md clay-pill-idle border border-surface-container tap-squish shrink-0 transition-colors">
+<span>Numbers</span>
+</button>
+<!-- Idle Pill: Shapes -->
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface text-label-md font-label-md clay-pill-idle border border-surface-container tap-squish shrink-0 transition-colors">
+<span>Shapes</span>
+</button>
+</div>
+</section>
+<!-- ADHD-Optimized Visual Chunky Lesson Cards List -->
+<section aria-label="Available Quests" class="space-y-3.5 pb-4">
+<!-- Card 1: Counting Fun -->
+<article class="bg-surface-container-lowest rounded-lg p-4 clay-card border border-white flex items-center justify-between gap-3.5 tap-squish group cursor-pointer">
+<!-- 3D 123 Badge Icon Container -->
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center p-1.5 shrink-0 border border-surface-container shadow-inner">
+<img class="w-full h-full object-contain" data-alt="Glossy 3D clay numbers 1, 2, and 3 intertwined playfully with marshmallow puff edges in vibrant yellow, red, and turquoise colors. Tactile soft specular highlights, clean white studio back lighting, kid-friendly education toy style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBBavx3AGHM6mI6_0R2kwQC4Qf12La6hJMwH9JR9mHNru7BZIysiAAKYalhy70E2R2B9ptKG3moEjD7B4hVATYZzoAv1wI_CkbtARhXa4LKEUJ3360fXlt9i5sVfnLTJLVMrxSmTDX4I_KyKobhQx75E17Tn8XQoTVCQYOigai2unxgcqDowS90rASR6YIv-evfGj89xr1s-xxywV7Prp_KFVcLl1LloonemIFRTc"/>
+</div>
+<!-- Middle Content: Chunked info & Clear Progress -->
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
+                Counting Fun
+              </h3>
+<span class="text-label-sm font-label-sm text-primary font-bold bg-primary-fixed/50 px-2 py-0.5 rounded-full">
+                8/10
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant truncate">
+              Learn numbers 1 to 10
+            </p>
+<!-- Chunky Step Progress Track -->
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden p-0.5 shadow-inner">
+<div class="bg-primary h-full rounded-full transition-all duration-500 ease-out" style="width: 80%;"></div>
+</div>
+</div>
+<!-- Tactile Right Action Pod -->
+<button aria-label="Start Counting Fun" class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center clay-action-btn shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+</article>
+<!-- Card 2: Add & Subtract -->
+<article class="bg-surface-container-lowest rounded-lg p-4 clay-card border border-white flex items-center justify-between gap-3.5 tap-squish group cursor-pointer">
+<!-- 3D Operator Blocks Icon -->
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center p-1.5 shrink-0 border border-surface-container shadow-inner">
+<img class="w-full h-full object-contain" data-alt="Playful 3D toy square blocks showing a plus sign and minus sign in bright orange and lime green clay texture. Rounded bevels, toy-like tactile sheen, smooth matte plastic appearance, cheerful learning aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMoPB-TQSD0m4BP7pbEqBrrjU81EFfJ-lR7KvAb1NJrI50PHDrdeMBUyGNh2JHRdCxT6M3OhXahcDpoC_jeSkI5cJX74n4uBZj1LUU82ffjpGnAkrBiVEUuzuBtWazgBnlMlEBF8vcFiXKZ5lJ4EHKPvQIgBTwuAeXXUf8D0V7Zizr8upzvDwyGRStJfr0pVm57dApIPe-bc6a-Uh2tnn9-Bkr77knPkkyB0lqGQg"/>
+</div>
+<!-- Middle Content -->
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
+                Add &amp; Subtract
+              </h3>
+<span class="text-label-sm font-label-sm text-secondary font-bold bg-secondary-fixed/60 px-2 py-0.5 rounded-full">
+                6/12
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant truncate">
+              Learn basic addition &amp; minus
+            </p>
+<!-- Progress Track -->
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden p-0.5 shadow-inner">
+<div class="bg-secondary-container h-full rounded-full transition-all duration-500 ease-out" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Tactile Right Action Pod -->
+<button aria-label="Start Add and Subtract" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center clay-action-btn shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+</article>
+<!-- Card 3: Shapes Around Us -->
+<article class="bg-surface-container-lowest rounded-lg p-4 clay-card border border-white flex items-center justify-between gap-3.5 tap-squish group cursor-pointer">
+<!-- 3D Pastel Shapes Icon -->
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center p-1.5 shrink-0 border border-surface-container shadow-inner">
+<img class="w-full h-full object-contain" data-alt="A cluster of friendly geometric 3D shapes including a sky blue sphere, a soft peach cube, and a pastel pyramid resting playfully together. Tactile clay styling with soft ambient occlusion and cheerful bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDSHMXJVzXPs3VuU07MRguc8CaM20lJOk6OYUCGKRSBfd-5vWYVRJWdzsmCBKCjSFyIHYsaoTapL5IER4B1oFHLjLWQUP9UOijwTRXBR2VDih1eQmiG4d5NxYbMZAAG_nrTKs_198YLmFe6yPvngXy2Qzy8D_mKyeU6t2zBnFDSnPM_N2Hd8w3vYolkZafRj7AlXQO9331dp7SlV_qFnh8k4hVtxN1nFZLohc9cB8"/>
+</div>
+<!-- Middle Content -->
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
+                Shapes Around Us
+              </h3>
+<span class="text-label-sm font-label-sm text-outline font-bold bg-surface-container px-2 py-0.5 rounded-full">
+                4/8
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant truncate">
+              Explore circles, squares &amp; more
+            </p>
+<!-- Progress Track -->
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden p-0.5 shadow-inner">
+<div class="bg-primary-fixed-dim h-full rounded-full transition-all duration-500 ease-out" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Tactile Right Action Pod -->
+<button aria-label="Start Shapes Around Us" class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center clay-action-btn shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+</article>
+<!-- Card 4: Pattern Play -->
+<article class="bg-surface-container-lowest rounded-lg p-4 clay-card border border-white flex items-center justify-between gap-3.5 tap-squish group cursor-pointer">
+<!-- 3D Pie Chart Wheel Icon -->
+<div class="w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center p-1.5 shrink-0 border border-surface-container shadow-inner">
+<img class="w-full h-full object-contain" data-alt="A stylized 3D segmented color wheel pie chart sculpted out of clay with soft orange, mint teal, and purple wedges. Tactile physical depth with puffy round borders and gentle studio reflection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzMshZli4GZscLniDwWX11nm3sD5IBufgniIyxyjD4InNA4Xr6u68_QMDR4Rd4Lh6gI5SfcmLqHOPK8nfJgQ8J66rzJRiJBu4LK6Ry0VEL6Qzuf-DPzFziy-b5wZc4i3QPpSxnixRoTeTFAAuQHw2oNei9XpfWFkMSsunMRz8Bcg_FzcpOMWUZ1htnhiM-CwO0Z12O5xoNCfLbZkViuyU9K42ZhR60NcmKYJVvB1Q"/>
+</div>
+<!-- Middle Content -->
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">
+                Patterns Play
+              </h3>
+<span class="text-label-sm font-label-sm text-outline font-bold bg-surface-container px-2 py-0.5 rounded-full">
+                3/6
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant truncate">
+              Find and solve sequence puzzles
+            </p>
+<!-- Progress Track -->
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden p-0.5 shadow-inner">
+<div class="bg-tertiary-fixed-dim h-full rounded-full transition-all duration-500 ease-out" style="width: 50%;"></div>
+</div>
+</div>
+<!-- Tactile Right Action Pod -->
+<button aria-label="Start Patterns Play" class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center clay-action-btn shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+</article>
+</section>
+</main>
+<!-- Shared Component: BottomNavBar (Fixed docked pill respecting JSON rules & styles) -->
+<nav aria-label="Main Navigation" class="fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-space-sm py-space-xs max-w-md mx-auto bg-surface-container-lowest/90 backdrop-blur-lg rounded-full shadow-[0_12px_24px_-6px_rgba(70,72,212,0.15)] ring-2 ring-surface-container-low">
+<!-- Destination 1: Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 tap-squish" href="#home">
+<span class="material-symbols-outlined text-[24px]">cottage</span>
+<span class="text-label-sm font-label-sm mt-0.5">Home</span>
+</a>
+<!-- Destination 2: Learn (Active - closest semantic match for learning quest/modules) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed rounded-full px-3 py-1.5 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.8)] tap-squish" href="#learn">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">local_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">Learn</span>
+</a>
+<!-- Destination 3: Games (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 tap-squish" href="#games">
+<span class="material-symbols-outlined text-[24px]">sports_esports</span>
+<span class="text-label-sm font-label-sm mt-0.5">Games</span>
+</a>
+<!-- Destination 4: Rewards (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 tap-squish" href="#rewards">
+<span class="material-symbols-outlined text-[24px]">military_tech</span>
+<span class="text-label-sm font-label-sm mt-0.5">Rewards</span>
+</a>
+<!-- Destination 5: Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-on-surface px-2 py-1.5 tap-squish" href="#profile">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Inline interaction logic for tactile satisfaction -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Audio or haptic stimulation dummy handler for tap delight
+      const interactiveCards = document.querySelectorAll('article');
+      interactiveCards.forEach(card => {
+        card.addEventListener('click', () => {
+          // Subtle micro-pulse animation
+          card.classList.add('ring-2', 'ring-primary-container');
+          setTimeout(() => {
+            card.classList.remove('ring-2', 'ring-primary-container');
+          }, 300);
+        });
+      });
+    });
+  </script>
+</body></html>
